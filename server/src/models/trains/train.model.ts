@@ -1,4 +1,5 @@
 import type { ObjectId } from 'mongodb'
+import { db } from '../../config/db.js'
 
 export interface Train {
   _id?: string
@@ -17,6 +18,8 @@ export interface Train {
     ac: number
   }
   confirmedCount: number
-  createdAt: Date
-  updatedAt: Date
+  createdAt: string
+  updatedAt: string
 }
+
+export const trainsCollection = db.collection<Train>('trains')

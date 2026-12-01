@@ -1,5 +1,5 @@
-import express, { type Request, type Response } from 'express'
+import { Router } from 'express'
 import trainController from './train.controller.js'
-export const trainsRouter = express.Router()
+export const trainsRouter = Router()
 
 trainsRouter.get('/', trainController.getAllTrains)

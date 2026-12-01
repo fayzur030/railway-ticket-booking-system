@@ -1,5 +1,5 @@
 import { MongoClient } from 'mongodb'
-
+import 'dotenv/config'
 const client = new MongoClient(process.env.MONGODB_URI as string)
 
 export async function connectToMongoDB() {
@@ -11,8 +11,4 @@ export async function connectToMongoDB() {
     console.dir(err)
   }
 }
-
-// Call this only when your application terminates
-// export async function disconnectFromMongoDB() {
-//   await client.close()
-// }
+export const db = client.db('railway-ticket-booking-system')
