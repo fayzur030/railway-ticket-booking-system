@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, TrainFront } from "lucide-react";
+import { Menu } from "lucide-react";
+import logo from "@/assets/Railway Ticket Booking Logo.png";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -45,9 +47,9 @@ function MobileNav({ links }: { links: NavLink[] }) {
       />
       <SheetContent side="right" className="bg-[#101C2C] text-white">
         <SheetHeader>
-          <SheetTitle className="flex items-center gap-2 text-white">
-            <TrainFront className="h-5 w-5 text-[#D6B477]" />
-            Railway Ticket Booking
+          <SheetTitle className="flex items-center text-white">
+            <Image src={logo} alt="" className="h-12 w-auto [clip-path:inset(18%_5%_29%_5%)]" />
+            <span className="sr-only">Railway Ticket Booking</span>
           </SheetTitle>
           <SheetDescription className="text-white/60">
             Menu

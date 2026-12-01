@@ -1,8 +1,10 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { TrainFront } from 'lucide-react'
+import { UserRound } from 'lucide-react'
+import logo from '@/assets/Railway Ticket Booking Logo.png'
 import ThemeToggle from './theme-toggle'
 import MobileNav, { type NavLink } from './mobile-nav'
 
@@ -18,28 +20,32 @@ const navLinks: NavLink[] = [
 ]
 
 /**
- * Navbar — Midnight Navy bar with subtle transparency.
+ * Navbar — transparent over the hero image on the home page.
  * Desktop: logo | center links | theme toggle + Login.
  * Mobile/tablet: logo + menu button (opens MobileNav sheet).
  * Active link is highlighted in Champagne Gold.
  */
 function Navbar() {
   const pathname = usePathname()
+  const isHome = pathname === '/'
 
   return (
-    <header className='sticky top-0 z-50 border-b border-white/10 bg-[#101C2C]/85 backdrop-blur-md'>
-      <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4'>
-        {/* Left: logo + brand */}
-        <Link href='/' className='flex items-center gap-2.5'>
-          <span className='flex size-9 items-center justify-center rounded-lg bg-[#D6B477]/15'>
-            <TrainFront className='h-5 w-5 text-[#D6B477]' />
-          </span>
-          <span className='flex flex-col leading-tight'>
-            <span className='text-base font-bold text-white'>Railway</span>
-            <span className='text-[11px] font-medium tracking-wide text-[#D6B477]'>
-              Ticket Booking
-            </span>
-          </span>
+    <header
+      className={`relative z-50 w-full ${
+        isHome
+          ? 'bg-gradient-to-b from-[#101C2C]/85 via-[#101C2C]/35 to-transparent'
+          : 'bg-[#101C2C]'
+      }`}
+    >
+      <div className='mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8'>
+        {/* Left: existing railway logo */}
+        <Link href='/' className='flex shrink-0 items-center' aria-label='Railway Ticket Booking home'>
+          <Image
+            src={logo}
+            alt='Railway Ticket Booking'
+            priority
+            className='h-14 w-auto [clip-path:inset(18%_5%_29%_5%)]'
+          />
         </Link>
 
         {/* Center: navigation links (desktop only) */}
@@ -50,10 +56,11 @@ function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
+                aria-current={isActive ? 'page' : undefined}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#D6B477]/15 text-[#D6B477]'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#D6B477] text-[#101C2C]'
+                    : 'text-white/85 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -68,8 +75,9 @@ function Navbar() {
             <ThemeToggle />
             <Link
               href='/login'
-              className='flex items-center gap-1.5 rounded-lg border border-[#D6B477]/60 px-4 py-2 text-sm font-medium text-[#D6B477] transition-colors hover:bg-[#D6B477]/15'
+              className='flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-[#D6B477]/70 hover:bg-[#D6B477]/15'
             >
+              <UserRound className='size-4' />
               Login
             </Link>
           </div>
