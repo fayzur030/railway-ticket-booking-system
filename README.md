@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 # Railway Ticket Booking System — Backend (`server/`)
 
 **TypeScript** + Express.js + MongoDB Atlas (native driver), part of the single-project monorepo:
@@ -106,5 +104,4 @@ Basic scaffolding only, per plan:
 - API design: `docs/planning/06-api-architecture.md`
 - Functional requirements: `docs/planning/03-functional-requirements.md`
 - Non-functional requirements: `docs/planning/04-non-functional-requirements.md`
->>>>>>> 438784b08c60eb8f0a0bdd19b028da563e43c204
 # railway-ticket-booking-system
