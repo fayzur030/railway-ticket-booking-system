@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Eye, EyeOff, LoaderCircle, Mail, LockKeyhole } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LoaderCircle, Mail, LockKeyhole } from "lucide-react";
 import logo from "@/assets/Railway Ticket Booking Logo.png";
 import { signIn } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
@@ -58,6 +58,12 @@ const Login = () => {
 
   return (
     <div className="relative w-full">
+      <Link
+        href="/"
+        className="absolute top-3 left-3 z-20 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+      >
+        <ArrowLeft className="size-4" /> Back to Home
+      </Link>
       <div aria-hidden className="fixed inset-0 z-0 bg-gradient-to-b from-[#101C2C] via-[#172A40] to-[#101C2C]" />
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_0%,rgba(214,180,119,0.12),transparent_60%)]" />
 
