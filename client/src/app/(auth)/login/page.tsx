@@ -47,7 +47,9 @@ const Login = () => {
       }
 
       toast.success("Welcome back! You are now signed in.");
-      router.push("/");
+      // Return to the train/booking flow the user came from.
+      const redirect = new URLSearchParams(window.location.search).get("redirect");
+      router.push(redirect && redirect.startsWith("/") ? redirect : "/");
       router.refresh();
     } catch {
       toast.error("Something went wrong. Please try again.");

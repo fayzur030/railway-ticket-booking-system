@@ -58,7 +58,11 @@ const passengerLinks: SideLink[] = [
 
 const operatorLinks: SideLink[] = [
   { name: 'Overview', href: '/dashboard/operator', icon: LayoutDashboard },
-  { name: 'Manage Trains', href: '/dashboard/operator/manage-trains', icon: TrainFront },
+  {
+    name: 'Manage Trains',
+    href: '/dashboard/operator/manage-trains',
+    icon: TrainFront,
+  },
   { name: 'Manage Stations', href: '#', icon: Map },
   { name: 'Manage Routes', href: '#', icon: Map },
   { name: 'Manage Schedules', href: '#', icon: CalendarClock },
@@ -71,7 +75,11 @@ const adminLinks: SideLink[] = [
   { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Manage Users', href: '#', icon: UsersRound },
   { name: 'Manage Operators', href: '#', icon: UserRound },
-  { name: 'Manage Trains', href: '/dashboard/admin/manage-trains', icon: TrainFront },
+  {
+    name: 'Manage Trains',
+    href: '/dashboard/admin/manage-trains',
+    icon: TrainFront,
+  },
   { name: 'Manage Stations', href: '#', icon: Map },
   { name: 'Manage Routes', href: '#', icon: Map },
   { name: 'Manage Schedules', href: '#', icon: CalendarClock },
@@ -119,38 +127,40 @@ function SidebarBody({
     <TooltipProvider>
       <div className='flex h-full flex-col bg-[#101C2C] text-[#F8F6F1]'>
         {/* Brand + collapse toggle */}
-        <div
-          className={`flex items-center border-b border-[rgba(255,255,255,0.08)] px-4 py-4 ${
-            collapsed ? 'justify-center' : 'justify-between gap-2'
-          }`}
-        >
-          {collapsed ? (
-            <span className='flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#D6B477]'>
-              <TrainFront className='size-5 text-[#101C2C]' />
-            </span>
-          ) : (
-            <Image
-              src={logo}
-              alt='Railway Ticket Booking'
-              className='h-9 w-auto shrink-0 [clip-path:inset(18%_5%_29%_5%)]'
-            />
-          )}
-          {!collapsed && (
-            <span className='text-sm leading-tight font-semibold'>
-              Railway <span className='text-[#D6B477]'>Ticket Booking</span>
-            </span>
-          )}
-          {onToggle && !collapsed && (
-            <button
-              type='button'
-              onClick={onToggle}
-              aria-label='Collapse sidebar'
-              className='rounded-lg p-1.5 text-[#AAB5C2] transition-colors hover:bg-[#172A40] hover:text-[#F8F6F1]'
-            >
-              <PanelLeftClose className='size-4' />
-            </button>
-          )}
-        </div>
+        <Link href={'/'}>
+          <div
+            className={`flex items-center border-b border-[rgba(255,255,255,0.08)] px-4 py-4 ${
+              collapsed ? 'justify-center' : 'justify-between gap-2'
+            }`}
+          >
+            {collapsed ? (
+              <span className='flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#D6B477]'>
+                <TrainFront className='size-5 text-[#101C2C]' />
+              </span>
+            ) : (
+              <Image
+                src={logo}
+                alt='Railway Ticket Booking'
+                className='h-9 w-auto shrink-0 [clip-path:inset(18%_5%_29%_5%)]'
+              />
+            )}
+            {!collapsed && (
+              <span className='text-sm leading-tight font-semibold'>
+                Railway <span className='text-[#D6B477]'>Ticket Booking</span>
+              </span>
+            )}
+            {onToggle && !collapsed && (
+              <button
+                type='button'
+                onClick={onToggle}
+                aria-label='Collapse sidebar'
+                className='rounded-lg p-1.5 text-[#AAB5C2] transition-colors hover:bg-[#172A40] hover:text-[#F8F6F1]'
+              >
+                <PanelLeftClose className='size-4' />
+              </button>
+            )}
+          </div>
+        </Link>
 
         {onToggle && collapsed && (
           <div className='flex justify-center pt-3'>

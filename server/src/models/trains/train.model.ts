@@ -27,6 +27,7 @@ export interface Train {
   destination?: string
   timezone?: string
   capacity?: number
+  journeyDate?: string
   fare?: {
     shovon: number
     shovonChair: number
