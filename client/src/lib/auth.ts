@@ -23,6 +23,7 @@ export const auth = betterAuth({
     'http://localhost:3200',
     'http://localhost:3300',
     'http://localhost:3400',
+    'http://localhost:3500',
   ],
   emailAndPassword: {
     enabled: true,
